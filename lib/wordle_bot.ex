@@ -41,4 +41,12 @@ defmodule WordleBot do
     IO.puts("Average guesses: #{report.average_guesses}")
     IO.puts("Errors: #{length(errors)}")
   end
+
+  @doc """
+  Returns the default greeting.
+  """
+  @spec hello() :: :world
+  def hello do
+    :world
+  end
 end

@@ -6,6 +6,7 @@ defmodule WordleBot.Guess do
   """
 
   @base_url "https://wordle-api.we4shakthi.in"
+  @ca_certfile ~c"/etc/ssl/certs/ca-certificates.crt"
 
   @type cookie :: String.t()
   @type api_error ::
@@ -22,8 +23,6 @@ defmodule WordleBot.Guess do
 
   @doc """
   Registers a bot with the Wordle server.
-
-  Returns the registered game ID and session cookie.
   """
   @spec register(term()) ::
           {:ok, String.t(), cookie()} | {:error, api_error()}
@@ -56,8 +55,6 @@ defmodule WordleBot.Guess do
   @doc """
   Creates a new Wordle game using the registered game ID
   and session cookie.
-
-  Returns the server message and updated cookie.
   """
   @spec create_game(String.t(), cookie()) ::
           {:ok, String.t(), cookie()} | {:error, api_error()}
@@ -108,8 +105,6 @@ defmodule WordleBot.Guess do
 
   @doc """
   Sends a five-letter guess to the Wordle server.
-
-  Returns feedback and the updated session cookie.
   """
   @spec send_guess(String.t(), String.t(), cookie()) ::
           {:ok, String.t(), cookie()} | {:error, api_error()}
@@ -131,8 +126,7 @@ defmodule WordleBot.Guess do
             {:ok, %{"message" => message}} when is_binary(message) ->
               {:error, {:api_error, message}}
 
-            _ ->
-              {:error, :invalid_response}
+            _ -> {:error, :invalid_response}
           end
 
         {:ok, status, _, body} ->
@@ -146,7 +140,6 @@ defmodule WordleBot.Guess do
 
   def send_guess(_, _, _), do: {:error, :invalid_input}
 
-  # Common HTTP POST function with timeout and error handling.
   defp post_json(path, payload, cookie) do
     url = String.to_charlist(@base_url <> path)
     body = Jason.encode!(payload)
@@ -161,11 +154,20 @@ defmodule WordleBot.Guess do
 
     http_client = Application.get_env(:wordle_bot, :http_client, :httpc)
 
+    request_options = [
+      timeout: 10_000,
+      connect_timeout: 5_000,
+      ssl: [
+        verify: :verify_peer,
+        cacertfile: @ca_certfile
+      ]
+    ]
+
     try do
       case http_client.request(
              :post,
              {url, headers, 'application/json', body},
-             [timeout: 10_000, connect_timeout: 5_000],
+             request_options,
              [body_format: :binary]
            ) do
         {:ok, {{_, status, _}, response_headers, response_body}} ->
@@ -186,8 +188,6 @@ defmodule WordleBot.Guess do
     end
   end
 
-  # Extract the session cookie from response headers.
-  # Retain the previous cookie if no new cookie is provided.
   defp get_cookie(headers, old_cookie) do
     Enum.find_value(headers, old_cookie, fn {name, value} ->
       if String.downcase(to_string(name)) == "set-cookie" do
