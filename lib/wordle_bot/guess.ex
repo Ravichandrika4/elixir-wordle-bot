@@ -1,4 +1,3 @@
-
 defmodule WordleBot.Guess do
   @moduledoc """
   Handles registration, game creation and guess submission
@@ -6,7 +5,7 @@ defmodule WordleBot.Guess do
   """
 
   @base_url "https://wordle-api.we4shakthi.in"
-  @ca_certfile ~c"/etc/ssl/certs/ca-certificates.crt"
+  @ca_certs :public_key.cacerts_get()
 
   @type cookie :: String.t()
   @type api_error ::
@@ -126,7 +125,23 @@ defmodule WordleBot.Guess do
             {:ok, %{"message" => message}} when is_binary(message) ->
               {:error, {:api_error, message}}
 
-            _ -> {:error, :invalid_response}
+            _ ->
+              {:error, :invalid_response}
+          end
+
+        {:ok, 422, headers, body} ->
+          case Jason.decode(body) do
+            {:ok, %{"feedback" => feedback, "message" => message}}
+            when is_binary(feedback) and is_binary(message) ->
+              if Regex.match?(~r/\A[RGY]{5}\z/, feedback) and
+                   String.contains?(message, "exceeded") do
+                {:ok, feedback, get_cookie(headers, cookie)}
+              else
+                {:error, {:api_error, message}}
+              end
+
+            _ ->
+              {:error, {:http_error, 422, body}}
           end
 
         {:ok, status, _, body} ->
@@ -145,9 +160,9 @@ defmodule WordleBot.Guess do
     body = Jason.encode!(payload)
 
     headers =
-      [{'content-type', 'application/json'}] ++
+      [{~c"content-type", ~c"application/json"}] ++
         if cookie do
-          [{'cookie', String.to_charlist(cookie)}]
+          [{~c"cookie", String.to_charlist(cookie)}]
         else
           []
         end
@@ -159,16 +174,16 @@ defmodule WordleBot.Guess do
       connect_timeout: 5_000,
       ssl: [
         verify: :verify_peer,
-        cacertfile: @ca_certfile
+        cacerts: @ca_certs
       ]
     ]
 
     try do
       case http_client.request(
              :post,
-             {url, headers, 'application/json', body},
+             {url, headers, ~c"application/json", body},
              request_options,
-             [body_format: :binary]
+             body_format: :binary
            ) do
         {:ok, {{_, status, _}, response_headers, response_body}} ->
           {:ok, status, response_headers, response_body}

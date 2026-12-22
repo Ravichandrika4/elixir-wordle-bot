@@ -1,4 +1,3 @@
-
 defmodule WordleBot.MixProject do
   use Mix.Project
 

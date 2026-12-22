@@ -1,10 +1,8 @@
-
 defmodule WordleBot.TestHTTPClient do
   @moduledoc false
 
   # Fake HTTP client. No real API request is made.
-  def request(:post, {url, _headers, _content_type, _body},
-              _http_options, _options) do
+  def request(:post, {url, _headers, _content_type, _body}, _http_options, _options) do
     case Process.get(:wordle_test_response) do
       nil ->
         default_response(List.to_string(url))
@@ -15,7 +13,7 @@ defmodule WordleBot.TestHTTPClient do
   end
 
   defp default_response(url) do
-    headers = [{'set-cookie', 'session=test-cookie; Path=/'}]
+    headers = [{~c"set-cookie", ~c"session=test-cookie; Path=/"}]
 
     cond do
       String.contains?(url, "/game/register") ->
@@ -39,9 +37,7 @@ defmodule WordleBot.TestHTTPClient do
   end
 
   defp json_response(status, headers, data) do
-    {:ok,
-     {{'HTTP/1.1', status, 'Test Response'},
-      headers, Jason.encode!(data)}}
+    {:ok, {{~c"HTTP/1.1", status, ~c"Test Response"}, headers, Jason.encode!(data)}}
   end
 end
 
@@ -138,8 +134,7 @@ defmodule WordleBotTest do
     Process.put(
       :wordle_test_response,
       {:ok,
-       {{'HTTP/1.1', 400, 'Bad Request'}, [],
-        Jason.encode!(%{"message" => "Invalid game"})}}
+       {{~c"HTTP/1.1", 400, ~c"Bad Request"}, [], Jason.encode!(%{"message" => "Invalid game"})}}
     )
 
     assert {:error, {:http_error, 400, _body}} =
@@ -175,7 +170,7 @@ defmodule WordleBotTest do
   test "handles an invalid JSON response" do
     Process.put(
       :wordle_test_response,
-      {:ok, {{'HTTP/1.1', 200, 'OK'}, [], "not valid JSON"}}
+      {:ok, {{~c"HTTP/1.1", 200, ~c"OK"}, [], "not valid JSON"}}
     )
 
     assert {:error, :invalid_response} =

@@ -1,4 +1,3 @@
-
 defmodule WordleBot.Stats do
   @moduledoc """
   Calculates statistics for completed Wordle games.
@@ -88,13 +87,17 @@ defmodule WordleBot.Stats do
     report("counts losses", calculate_losses(results) == 1)
     report("calculates win rate", calculate_win_rate(results) == 75.0)
     report("calculates average guesses", calculate_average_guesses(results) == 3.75)
-    report("handles empty results", generate_report([]) == %{
-      total_games: 0,
-      wins: 0,
-      losses: 0,
-      win_rate: 0.0,
-      average_guesses: 0.0
-    })
+
+    report(
+      "handles empty results",
+      generate_report([]) == %{
+        total_games: 0,
+        wins: 0,
+        losses: 0,
+        win_rate: 0.0,
+        average_guesses: 0.0
+      }
+    )
 
     :ok
   end

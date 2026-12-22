@@ -1,10 +1,9 @@
-
 defmodule WordleBot.Game do
   @moduledoc """
   Handles Wordle game execution.
   """
 
-   @doc"""
+  @doc """
   Checks whether a game is won, lost, or should continue.
   """
   @spec check_game_status(String.t(), non_neg_integer()) ::
@@ -56,7 +55,9 @@ defmodule WordleBot.Game do
   def build_game_result(status, guesses)
       when status in [:won, :lost] and is_list(guesses) do
     valid_guesses =
-      Enum.all?(guesses, &WordleBot.Guess.validate_guess(&1) == :ok)
+      Enum.all?(guesses, fn guess ->
+        WordleBot.Guess.validate_guess(guess) == :ok
+      end)
 
     if valid_guesses and length(guesses) <= 6 do
       %{
@@ -107,9 +108,20 @@ defmodule WordleBot.Game do
 
   def play_games(_, _, _), do: {:error, :invalid_input}
 
-  
+  @doc false
   @spec play_turn(String.t(), String.t(), [String.t()], [String.t()]) ::
           {:ok, map(), String.t()} | {:error, term()}
+
+  defp play_turn(_id, cookie, _candidates, guesses)
+       when length(guesses) >= 6 do
+    {:ok, build_game_result(:lost, guesses), cookie}
+  end
+
+  defp play_turn(_id, cookie, _candidates, guesses)
+       when length(guesses) >= 6 do
+    {:ok, build_game_result(:lost, guesses), cookie}
+  end
+
   defp play_turn(id, cookie, candidates, guesses) do
     case WordleBot.Solver.select_guess(candidates) do
       guess when is_binary(guess) ->
@@ -157,9 +169,14 @@ defmodule WordleBot.Game do
          words when is_list(words) and words != [] <- WordleBot.Words.load_words() do
       play_turn(id, updated_cookie, words, [])
     else
-      [] -> {:error, :no_words}
-      {:error, reason} -> {:error, reason}
-      _ -> {:error, :invalid_word_list}
+      [] ->
+        {:error, :no_words}
+
+      {:error, reason} ->
+        {:error, reason}
+
+      _ ->
+        {:error, :invalid_word_list}
     end
   end
 
@@ -175,10 +192,15 @@ defmodule WordleBot.Game do
       {"invalid feedback", check_game_status("ABCDE", 2) == {:error, :invalid_input}},
       {"filter candidates", process_feedback(["apple", "apply"], "apple", "GGGGR") == ["apply"]},
       {"invalid guess", process_feedback(["crane"], "abc", "GGGGG") == {:error, :invalid_input}},
-      {"invalid feedback format", process_feedback(["crane"], "slate", "ABCDE") == {:error, :invalid_input}},
-      {"invalid candidates", process_feedback(["abc"], "slate", "GGGGG") == {:error, :invalid_input}},
-      {"build winning result", build_game_result(:won, ["crane", "slate"]) == %{status: :won, guesses_used: 2, guesses: ["crane", "slate"]}},
-      {"reject invalid result", build_game_result(:unknown, ["crane"]) == {:error, :invalid_input}},
+      {"invalid feedback format",
+       process_feedback(["crane"], "slate", "ABCDE") == {:error, :invalid_input}},
+      {"invalid candidates",
+       process_feedback(["abc"], "slate", "GGGGG") == {:error, :invalid_input}},
+      {"build winning result",
+       build_game_result(:won, ["crane", "slate"]) ==
+         %{status: :won, guesses_used: 2, guesses: ["crane", "slate"]}},
+      {"reject invalid result",
+       build_game_result(:unknown, ["crane"]) == {:error, :invalid_input}},
       {"reject invalid game count", play_games("id", "cookie", 0) == {:error, :invalid_input}}
     ]
 

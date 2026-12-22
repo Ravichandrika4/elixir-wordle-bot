@@ -1,31 +1,34 @@
-
 defmodule WordleBot.Solver do
   @moduledoc """
-  Generates Wordle feedback and filters possible answer words.
+  Generates API-compatible Wordle feedback and filters possible answer words.
   """
 
   @type word :: String.t()
   @type feedback :: String.t()
 
   @doc """
-  Generates R, Y, G feedback for a guess against an answer.
+  Generates feedback using the API's observed letter-matching rules.
   """
   @spec generate_feedback(word(), word()) :: feedback()
   def generate_feedback(answer, guess) do
     answer_chars = String.to_charlist(answer)
     guess_chars = String.to_charlist(guess)
+    answer_letters = MapSet.new(answer_chars)
 
-    green_flags = green_flags(answer_chars, guess_chars)
-    remaining = remaining_letters(answer_chars, green_flags)
+    Enum.zip(answer_chars, guess_chars)
+    |> Enum.map(fn {answer_char, guess_char} ->
+      cond do
+        answer_char == guess_char ->
+          ?G
 
-    {marks, _remaining} =
-      guess_chars
-      |> Enum.with_index()
-      |> Enum.map_reduce(remaining, fn {char, index}, acc ->
-        next_mark(char, index, green_flags, acc)
-      end)
+        MapSet.member?(answer_letters, guess_char) ->
+          ?Y
 
-    List.to_string(marks)
+        true ->
+          ?R
+      end
+    end)
+    |> List.to_string()
   end
 
   @doc """
@@ -51,8 +54,15 @@ defmodule WordleBot.Solver do
   """
   @spec run_tests() :: :ok
   def run_tests do
-    report("exact guess gives all green", generate_feedback("apple", "apple") == "GGGGG")
-    report("unknown last letter gives red", generate_feedback("apple", "apply") == "GGGGR")
+    report(
+      "exact guess gives all green",
+      generate_feedback("apple", "apple") == "GGGGG"
+    )
+
+    report(
+      "unknown last letter gives red",
+      generate_feedback("apple", "apply") == "GGGGR"
+    )
 
     report(
       "letter present elsewhere gives yellow",
@@ -60,13 +70,18 @@ defmodule WordleBot.Solver do
     )
 
     report(
-      "repeated answer letters allow repeated yellows",
+      "repeated answer letters",
       generate_feedback("speed", "erase") == "YRRYY"
     )
 
     report(
-      "extra repeated guess letter gives red",
-      generate_feedback("apple", "level") == "YYRRR"
+      "extra repeated guess letters follow API rules",
+      generate_feedback("apple", "level") == "YYRYY"
+    )
+
+    report(
+      "haunt and taunt match API feedback",
+      generate_feedback("haunt", "taunt") == "YGGGG"
     )
 
     report(
@@ -90,32 +105,6 @@ defmodule WordleBot.Solver do
     )
 
     :ok
-  end
-
-  defp green_flags(answer_chars, guess_chars) do
-    Enum.zip(answer_chars, guess_chars)
-    |> Enum.map(fn {answer_char, guess_char} -> answer_char == guess_char end)
-  end
-
-  defp remaining_letters(answer_chars, green_flags) do
-    answer_chars
-    |> Enum.zip(green_flags)
-    |> Enum.reject(fn {_char, green} -> green end)
-    |> Enum.map(fn {char, _green} -> char end)
-    |> Enum.frequencies()
-  end
-
-  defp next_mark(char, index, green_flags, remaining) do
-    cond do
-      Enum.at(green_flags, index) ->
-        {?G, remaining}
-
-      Map.get(remaining, char, 0) > 0 ->
-        {?Y, Map.update!(remaining, char, &(&1 - 1))}
-
-      true ->
-        {?R, remaining}
-    end
   end
 
   defp report(label, passed) do

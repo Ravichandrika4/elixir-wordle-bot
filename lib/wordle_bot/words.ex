@@ -1,4 +1,3 @@
-
 defmodule WordleBot.Words do
   @moduledoc """
   Loads and validates the five-letter word list used by the bot.

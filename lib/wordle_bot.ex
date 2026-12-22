@@ -1,4 +1,3 @@
-
 defmodule WordleBot do
   @moduledoc """
   Runs Wordle games and displays their statistics.
@@ -40,6 +39,7 @@ defmodule WordleBot do
     IO.puts("Win rate: #{report.win_rate}%")
     IO.puts("Average guesses: #{report.average_guesses}")
     IO.puts("Errors: #{length(errors)}")
+    IO.inspect(errors, label: "Error details")
   end
 
   @doc """
