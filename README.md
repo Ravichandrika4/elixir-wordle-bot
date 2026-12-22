@@ -59,7 +59,7 @@ wise_5_batch2/
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone <git@repo.we4shakthi.in:bvrit/wise-lab-2/wise_5_batch2.git>
 cd wise_5_batch2
 ```
 
