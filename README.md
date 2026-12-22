@@ -1,4 +1,4 @@
-﻿# Wordle Bot – Automated Word Puzzle Solver
+# Wordle Bot – Automated Word Puzzle Solver
 
 An automated Wordle solver built using **Elixir**. The bot communicates with a Wordle REST API, analyzes feedback, filters possible words, automatically plays games, and generates performance statistics.
 
@@ -26,6 +26,128 @@ An automated Wordle solver built using **Elixir**. The bot communicates with a W
 
 ```text
 wise_5_batch2/
+### Module Overview
+
+| Module | Responsibility |
+|---|---|
+| `WordleBot` | Main entry point and statistics |
+| `Words` | Loads and validates the word list |
+| `Solver` | Generates feedback and filters candidates |
+| `Guess` | Handles API registration and guesses |
+| `Game` | Manages automated gameplay |
+| `Stats` | Calculates performance statistics |
+
+## How It Works
+
+1. Registers the bot with the Wordle API.
+2. Creates a new game.
+3. Selects a candidate word.
+4. Submits the guess to the API.
+5. Analyzes the returned feedback.
+6. Filters out invalid candidate words.
+7. Repeats until the game ends.
+8. Displays performance statistics.
+
+## Requirements
+
+- Elixir 1.12 or later
+- Erlang/OTP
+- Internet connection
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd wise_5_batch2
+```
+
+Install dependencies:
+
+```bash
+mix deps.get
+```
+
+## Run the Demo
+
+Run one automated Wordle game:
+
+```bash
+mix run demo.exs
+```
+
+The `demo.exs` script contains:
+
+```elixir
+WordleBot.run("Demo Bot", 1)
+```
+
+The bot registers and plays one game using the Wordle API.
+
+### Example Output
+
+```text
+Wordle Bot Statistics
+---------------------
+Total games: 1
+Wins: 1
+Losses: 0
+Win rate: 100.0%
+Average guesses: 6.0
+Errors: 0
+Error details: []
+```
+
+*This is an example from one successful execution. Actual results may vary.*
+
+## Performance Evaluation
+
+Recorded results from a 100-game execution:
+
+| Metric | Result |
+|---|---:|
+| Total Games | 100 |
+| Wins | 86 |
+| Losses | 14 |
+| Win Rate | 86.0% |
+| Average Guesses | 4.76 |
+| Errors | 0 |
+
+## Run Tests
+
+```bash
+mix test
+```
+
+Latest verified result:
+
+```text
+17 tests, 0 failures
+```
+
+## Wordle API
+
+The project uses:
+
+https://wordle-api.we4shakthi.in
+
+An active internet connection is required for gameplay.
+
+## Future Improvements
+
+- Improve candidate selection strategies.
+- Reduce average guesses.
+- Add more solver test cases.
+- Build a visual statistics dashboard.
+
+## Project Status
+
+Core implementation, API integration, automated gameplay, and statistics reporting are completed.
+
+---
+
+**Built with Elixir | Automated Wordle Solver**
 ├── data/
 │   └── words.txt
 ├── lib/
