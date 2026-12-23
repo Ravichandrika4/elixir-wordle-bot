@@ -63,11 +63,51 @@ git clone <git@repo.we4shakthi.in:bvrit/wise-lab-2/wise_5_batch2.git>
 cd wise_5_batch2
 ```
 
-Install dependencies:
+## Running the Project on Windows
 
-```bash
-mix deps.get
+### 1. Install Dependencies
+
+```powershell
+mix.bat deps.get
 ```
+
+### 2. Run a Single Game
+
+Create a demo file:
+
+```powershell
+@'
+WordleBot.run("Demo Bot", 1)
+'@ | Set-Content demo.exs
+```
+
+Execute the bot:
+
+```powershell
+mix.bat run demo.exs
+```
+
+### 3. Run Multiple Games (100 Games)
+
+```powershell
+@'
+WordleBot.run("Demo Bot", 100)
+'@ | Set-Content demo.exs
+```
+
+```powershell
+mix.bat run demo.exs
+```
+
+### 4. Run Tests
+
+```powershell
+mix.bat test
+```
+
+### Note for Windows Users
+
+If PowerShell blocks `mix.ps1` due to execution policies, use `mix.bat` instead. This allows Elixir Mix commands to run without changing PowerShell security settings.
 
 ## Run the Demo
 
