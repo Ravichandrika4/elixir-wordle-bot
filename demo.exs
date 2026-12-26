@@ -1,1 +1,1 @@
-﻿WordleBot.run("Demo Bot", 1)
+WordleBot.run("Demo Bot", 100)
