@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - LexiBattle</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .leaderboard-section {
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+        }
+
+        .leaderboard-section h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-description {
+            text-align: center;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 15px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-table th {
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .leaderboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .leaderboard-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .leaderboard-message {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .leaderboard-section {
+                padding: 15px 8px;
+            }
+
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 12px 4px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            LexiBattle<span class="logo-dot">.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="statistics.html">Statistics</a>
+        </nav>
+    </header>
+
+    <section class="hero stats-hero">
+        <p class="hero-tag">YOUR PERFORMANCE</p>
+        <h1>Game <span>Statistics</span></h1>
+        <p>Track your progress and see how well you perform.</p>
+
+        <div class="stats-search">
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your player name"
+            >
+
+            <button onclick="loadStatistics()">
+                View Statistics →
+            </button>
+        </div>
+
+        <p id="message"></p>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="mode-card stat-card">
+            <div class="stat-icon">🎯</div>
+            <h2>Total Games</h2>
+            <h1 id="games">--</h1>
+            <p>Games played</p>
+        </div>
+
+        <div class="mode-card stat-card">
+            <div class="stat-icon">🏆</div>
+            <h2>Wins</h2>
+            <h1 id="wins">--</h1>
+            <p>Games won</p>
+        </div>
+
+        <div class="mode-card stat-card">
+            <div class="stat-icon">📉</div>
+            <h2>Losses</h2>
+            <h1 id="losses">--</h1>
+            <p>Games lost</p>
+        </div>
+
+        <div class="mode-card stat-card">
+            <div class="stat-icon">📊</div>
+            <h2>Win Percentage</h2>
+            <h1 id="winPercentage">--%</h1>
+            <p>Overall success rate</p>
+        </div>
+
+        <div class="mode-card stat-card">
+            <div class="stat-icon">⚡</div>
+            <h2>Average Guesses</h2>
+            <h1 id="averageGuesses">--</h1>
+            <p>Guesses per won game</p>
+        </div>
+
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section class="leaderboard-section">
+
+        <h2>🏆 Leaderboard</h2>
+
+        <p class="leaderboard-description">
+            Top players ranked by their win percentage.
+        </p>
+
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Games</th>
+                    <th>Wins</th>
+                    <th>Losses</th>
+                    <th>Win %</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboardBody">
+                <tr>
+                    <td colspan="6">Loading leaderboard...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="leaderboardMessage" class="leaderboard-message"></p>
+
+    </section>
+
+    <section class="stats-footer">
+        <h2>Ready for another challenge?</h2>
+        <p>Play another game and improve your performance.</p>
+
+        <button onclick="window.location.href='game.html'">
+            Play a Game →
+        </button>
+    </section>
+
+</div>
+
+<script>
+async function loadStatistics() {
+    const name = document.getElementById("playerName").value.trim();
+    const message = document.getElementById("message");
+
+    if (!name) {
+        message.textContent = "Please enter your player name.";
+        return;
+    }
+
+    message.textContent = "Loading statistics...";
+
+    try {
+        const response = await fetch("/api/statistics", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load statistics.");
+        }
+
+        document.getElementById("games").textContent = data.games;
+        document.getElementById("wins").textContent = data.wins;
+        document.getElementById("losses").textContent = data.losses;
+
+        document.getElementById("winPercentage").textContent =
+            data.win_percentage + "%";
+
+        document.getElementById("averageGuesses").textContent =
+            data.average_guesses;
+
+        message.textContent =
+            "Statistics successfully loaded for " + name;
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    }
+}
+
+
+// Load leaderboard
+async function loadLeaderboard() {
+    const body = document.getElementById("leaderboardBody");
+    const message = document.getElementById("leaderboardMessage");
+
+    try {
+        const response = await fetch("/api/leaderboard");
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load leaderboard.");
+        }
+
+        body.innerHTML = "";
+
+        if (data.length === 0) {
+            body.innerHTML = `
+                <tr>
+                    <td colspan="6">No players have completed a game yet.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        data.forEach((player, index) => {
+            const row = document.createElement("tr");
+
+            const rank = document.createElement("td");
+            rank.textContent = index === 0 ? "🥇" :
+                               index === 1 ? "🥈" :
+                               index === 2 ? "🥉" :
+                               index + 1;
+
+            const name = document.createElement("td");
+            name.textContent = player.name;
+
+            const games = document.createElement("td");
+            games.textContent = player.games;
+
+            const wins = document.createElement("td");
+            wins.textContent = player.wins;
+
+            const losses = document.createElement("td");
+            losses.textContent = player.losses;
+
+            const percentage = document.createElement("td");
+            percentage.textContent = player.win_percentage + "%";
+
+            row.append(rank, name, games, wins, losses, percentage);
+            body.appendChild(row);
+        });
+
+        message.textContent = "Leaderboard updated successfully.";
+
+    } catch (error) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="6">Unable to load leaderboard.</td>
+            </tr>
+        `;
+
+        message.textContent = "Error: " + error.message;
+    }
+}
+
+
+// Load leaderboard when page opens
+document.addEventListener("DOMContentLoaded", loadLeaderboard);
+</script>
+
+</body>
+</html>

@@ -66,6 +66,8 @@ defmodule WordleBot.Guess do
 
     case post_json("/game/create", payload, cookie) do
       {:ok, status, headers, body} when status in 200..299 ->
+        IO.inspect(body, label: "WORDLE API RESPONSE")
+
         case Jason.decode(body) do
           {:ok, %{"created" => true, "message" => message}}
           when is_binary(message) ->
@@ -117,6 +119,8 @@ defmodule WordleBot.Guess do
 
       case post_json("/game/guess", payload, cookie) do
         {:ok, status, headers, body} when status in 200..299 ->
+          IO.inspect(body, label: "WORDLE API RESPONSE")
+
           case Jason.decode(body) do
             {:ok, %{"feedback" => feedback}}
             when is_binary(feedback) ->

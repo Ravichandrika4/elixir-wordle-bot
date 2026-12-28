@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiBattle - Play</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-area {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .game-area h1 {
+            margin-bottom: 12px;
+        }
+
+        .game-area p {
+            color: #b8c2d1;
+            margin-bottom: 25px;
+        }
+
+        .board {
+            display: grid;
+            gap: 8px;
+            justify-content: center;
+            margin: 25px auto;
+        }
+
+        .row-tiles {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tile {
+            width: 55px;
+            height: 55px;
+            border: 2px solid #526178;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .guess-input {
+            padding: 13px;
+            width: 220px;
+            border-radius: 8px;
+            border: none;
+            font-size: 17px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .game-button {
+            padding: 13px 22px;
+            background: #55d6a7;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .green { background: #278653; border-color: #278653; }
+        .yellow { background: #b59a27; border-color: #b59a27; }
+        .grey { background: #526178; border-color: #526178; }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        #completionScreen {
+    max-width: 380px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #1e293b;
+    border: 2px solid #55d6a7;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+#completionTitle {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #55d6a7;
+}
+
+#completionDetails {
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#completionScreen .game-button {
+    margin-top: 15px;
+    min-width: 150px;
+    font-size: 16px;
+}
+#completionScreen.won {
+    border-color: #55d6a7;
+}
+
+#completionScreen.lost {
+    border-color: #ef6464;
+}
+
+#completionScreen.lost #completionTitle {
+    color: #ef6464;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            LexiBattle<span class="logo-dot">.</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <section class="game-area">
+        <h1>User Mode</h1>
+        <p>Guess the hidden five-letter word in six attempts!</p>
+
+        <div class="board" id="board"></div>
+
+        <div class="keyboard" id="keyboard"></div>
+
+        <button class="game-button" onclick="restartGame()">
+            Restart Game
+        </button>
+
+        <div id="message">Starting game...</div>
+        <div id="completionScreen" style="display:none;">
+    <h2 id="completionTitle"></h2>
+    <p id="completionDetails"></p>
+    <button class="game-button" onclick="restartGame()">
+        Play Again
+    </button>
+</div>
+    </section>
+
+</div>
+
+<script>
+const maxAttempts = 6;
+const wordLength = 5;
+
+const board = document.getElementById("board");
+const keyboard = document.getElementById("keyboard");
+const message = document.getElementById("message");
+const completionScreen = document.getElementById("completionScreen");
+const completionTitle = document.getElementById("completionTitle");
+const completionDetails = document.getElementById("completionDetails");
+
+let attempts = 0;
+let currentGuess = "";
+let gameToken = null;
+let gameOver = false;
+let checking = false;
+
+const keyColors = {};
+function showCompletion(won, answer) {
+    completionScreen.style.display = "block";
+    completionScreen.classList.remove("won", "lost");
+completionScreen.classList.add(won ? "won" : "lost");
+
+    if (won) {
+        completionTitle.textContent = "🎉 Congratulations! You Won!";
+    } else {
+        completionTitle.textContent = "😢 Game Over!";
+    }
+
+    completionDetails.textContent =
+        "Correct word: " + answer.toUpperCase() +
+        " | Attempts used: " + attempts + "/6";
+
+    message.style.display = "none";
+    keyboard.style.display = "none";
+}
+
+async function startGame() {
+    const playerName = prompt("Enter your player name:");
+
+    if (!playerName || playerName.trim() === "") {
+        message.textContent = "Please enter your name to start the game.";
+        return;
+    }
+
+    message.textContent = "Starting new game...";
+
+    try {
+        const response = await fetch("/api/game/new", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                name: playerName.trim()
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not start game");
+        }
+
+        gameToken = data.token;
+        message.textContent =
+            "Welcome " + playerName + "! Game started. Enter your first guess.";
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    }
+}
+
+function createBoard() {
+    board.innerHTML = "";
+
+    for (let i = 0; i < maxAttempts; i++) {
+        const row = document.createElement("div");
+        row.className = "row-tiles";
+
+        for (let j = 0; j < wordLength; j++) {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            row.appendChild(tile);
+        }
+
+        board.appendChild(row);
+    }
+}
+
+function createKeyboard() {
+    keyboard.innerHTML = "";
+
+    const rows = [
+        "QWERTYUIOP",
+        "ASDFGHJKL",
+        "ZXCVBNM"
+    ];
+
+    rows.forEach((letters, index) => {
+        const row = document.createElement("div");
+        row.className = "keyboard-row";
+
+        if (index === 2) {
+            const enter = document.createElement("button");
+            enter.textContent = "ENTER";
+            enter.className = "key special-key";
+            enter.onclick = submitGuess;
+            row.appendChild(enter);
+        }
+
+        for (const letter of letters) {
+            const key = document.createElement("button");
+            key.textContent = letter;
+            key.className = "key";
+            key.id = "key-" + letter;
+
+            key.onclick = () => addLetter(letter);
+            row.appendChild(key);
+        }
+
+        if (index === 2) {
+            const backspace = document.createElement("button");
+            backspace.textContent = "⌫";
+            backspace.className = "key special-key";
+            backspace.onclick = removeLetter;
+            row.appendChild(backspace);
+        }
+
+        keyboard.appendChild(row);
+    });
+}
+
+function updateCurrentRow() {
+    const tiles = board.children[attempts].children;
+
+    for (let i = 0; i < wordLength; i++) {
+        tiles[i].textContent = currentGuess[i]
+            ? currentGuess[i].toUpperCase()
+            : "";
+    }
+}
+
+function addLetter(letter) {
+    if (gameOver || checking || !gameToken) return;
+    if (currentGuess.length >= wordLength) return;
+
+    currentGuess += letter.toLowerCase();
+    updateCurrentRow();
+}
+
+function removeLetter() {
+    if (gameOver || checking || !gameToken) return;
+
+    currentGuess = currentGuess.slice(0, -1);
+    updateCurrentRow();
+}
+
+function updateKeyboard(letter, color) {
+    const key = document.getElementById("key-" + letter.toUpperCase());
+
+    if (!key) return;
+
+    const priority = {grey: 1, yellow: 2, green: 3};
+    const oldColor = keyColors[letter.toUpperCase()];
+
+    if (oldColor && priority[oldColor] > priority[color]) return;
+
+    keyColors[letter.toUpperCase()] = color;
+    key.classList.remove("green", "yellow", "grey");
+    key.classList.add(color);
+}
+
+
+async function submitGuess() {
+    if (gameOver || checking || !gameToken) return;
+
+    if (currentGuess.length !== wordLength) {
+        message.textContent = "Please enter all five letters!";
+        return;
+    }
+
+    checking = true;
+    message.textContent = "Checking your guess...";
+
+    try {
+        const response = await fetch("/api/game/guess", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                token: gameToken,
+                guess: currentGuess
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            if (data.error === "invalid_word" ||
+                data.error === ":invalid_word") {
+                message.textContent = "Enter a correct word!";
+            } else {
+                message.textContent = data.error || "Invalid guess!";
+            }
+            return;
+        }
+
+        const submittedGuess = currentGuess.toUpperCase();
+        const tiles = board.children[attempts].children;
+
+        for (let i = 0; i < wordLength; i++) {
+            const letter = submittedGuess[i];
+            const feedback = data.feedback[i];
+
+            tiles[i].textContent = letter;
+
+            let color = "grey";
+
+            if (feedback === "G") {
+                color = "green";
+            } else if (feedback === "Y") {
+                color = "yellow";
+            }
+
+            tiles[i].classList.add(color);
+            updateKeyboard(letter, color);
+        }
+
+        attempts++;
+        currentGuess = "";
+
+        if (data.status === "won") {
+    gameOver = true;
+    showCompletion(true, submittedGuess);
+
+} else if (data.status === "lost") {
+    gameOver = true;
+
+    const correctAnswer =
+        data.answer || data.possible_answer?.[0] || "Unknown";
+
+    showCompletion(false, correctAnswer);
+
+        } else {
+            message.textContent =
+                "Attempts remaining: " + data.attempts_remaining;
+        }
+
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    } finally {
+        checking = false;
+        updateCurrentRow();
+    }
+}
+
+
+function handlePhysicalKeyboard(event) {
+    if (event.key === "Enter") {
+        submitGuess();
+    } else if (event.key === "Backspace") {
+        removeLetter();
+    } else if (/^[a-zA-Z]$/.test(event.key)) {
+        addLetter(event.key.toUpperCase());
+    }
+}
+
+async function restartGame() {
+    attempts = 0;
+    currentGuess = "";
+    gameToken = null;
+    gameOver = false;
+    checking = false;
+    completionScreen.style.display = "none";
+message.style.display = "block";
+keyboard.style.display = "grid";
+
+    Object.keys(keyColors).forEach(key => delete keyColors[key]);
+
+    createBoard();
+    createKeyboard();
+
+    await startGame();
+}
+
+document.addEventListener("keydown", handlePhysicalKeyboard);
+
+createBoard();
+createKeyboard();
+startGame();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Play - LexiBattle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            LexiBattle<span class="logo-dot">.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="statistics.html">Statistics</a>
+        </nav>
+    </header>
+
+    <section class="hero how-hero">
+        <p class="hero-tag">LEARN THE GAME</p>
+        <h1>How to <span>Play</span></h1>
+        <p>Master the rules, understand the clues and become a Wordle expert!</p>
+    </section>
+
+    <section class="how-section">
+
+        <div class="section-heading">
+            <h2>Game Rules</h2>
+            <p>Everything you need to know before playing.</p>
+        </div>
+
+        <div class="rules-grid">
+
+            <div class="mode-card rule-card">
+                <span class="rule-number">01</span>
+                <h2>Guess the Word</h2>
+                <p>Find the hidden five-letter word.</p>
+            </div>
+
+            <div class="mode-card rule-card">
+                <span class="rule-number">02</span>
+                <h2>Six Attempts</h2>
+                <p>You have a maximum of six chances to solve the puzzle.</p>
+            </div>
+
+            <div class="mode-card rule-card">
+                <span class="rule-number">03</span>
+                <h2>Valid Words</h2>
+                <p>Enter a valid five-letter word for every guess.</p>
+            </div>
+
+            <div class="mode-card rule-card">
+                <span class="rule-number">04</span>
+                <h2>Read the Clues</h2>
+                <p>Use the tile colors to improve your next guess.</p>
+            </div>
+
+            <div class="mode-card rule-card">
+                <span class="rule-number">05</span>
+                <h2>Win the Game</h2>
+                <p>Guess the correct word within six attempts to win!</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="how-section">
+
+        <div class="section-heading">
+            <h2>Understanding the Colors</h2>
+            <p>Each color gives you an important clue.</p>
+        </div>
+
+        <div class="color-grid">
+
+            <div class="mode-card color-card">
+                <div class="color-tile green-tile">A</div>
+                <h2>Green</h2>
+                <p>Correct letter in the correct position.</p>
+            </div>
+
+            <div class="mode-card color-card">
+                <div class="color-tile yellow-tile">B</div>
+                <h2>Yellow</h2>
+                <p>Correct letter, but in the wrong position.</p>
+            </div>
+
+            <div class="mode-card color-card">
+                <div class="color-tile grey-tile">C</div>
+                <h2>Grey</h2>
+                <p>Letter is not present in the hidden word.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="how-section">
+
+        <div class="section-heading">
+            <h2>Choose Your Game Mode</h2>
+            <p>Play yourself or watch the computer solve the puzzle.</p>
+        </div>
+
+        <div class="modes">
+
+            <div class="mode-card">
+                <div class="mode-icon">🎮</div>
+                <h2>User Mode</h2>
+                <p>Take the challenge yourself and find the hidden word.</p>
+                <button onclick="window.location.href='game.html'">
+                    Play User Mode →
+                </button>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🤖</div>
+                <h2>Computer Mode</h2>
+                <p>Watch the Elixir-powered bot solve the puzzle automatically.</p>
+                <button onclick="window.location.href='computer.html'">
+                    Watch Computer →
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="home-footer">
+        <p>Powered by Elixir | Built for Word Game Lovers</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

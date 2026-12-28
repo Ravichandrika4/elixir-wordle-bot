@@ -1,13 +1,13 @@
 defmodule WordleBot.Solver do
   @moduledoc """
-  Generates API-compatible Wordle feedback and filters possible answer words.
+  Generates Wordle feedback and filters possible answer words.
   """
 
   @type word :: String.t()
   @type feedback :: String.t()
 
   @doc """
-  Generates feedback using the API's observed letter-matching rules.
+  Generates feedback based on the API behavior.
   """
   @spec generate_feedback(word(), word()) :: feedback()
   def generate_feedback(answer, guess) do
@@ -75,27 +75,29 @@ defmodule WordleBot.Solver do
     )
 
     report(
-      "extra repeated guess letters follow API rules",
+      "extra repeated guess letters",
       generate_feedback("apple", "level") == "YYRYY"
     )
 
     report(
-      "haunt and taunt match API feedback",
+      "haunt and taunt feedback",
       generate_feedback("haunt", "taunt") == "YGGGG"
     )
 
     report(
       "filter keeps matching candidates",
-      filter_candidates(["apply", "ample", "apple"], "apple", "GGGGR") == ["apply"]
+      filter_candidates(["apply", "ample", "apple"], "apple", "GGGGR") ==
+        ["apply"]
     )
 
     report(
       "filter handles repeated letters",
-      filter_candidates(["speed", "erase", "spree"], "erase", "YRRYY") == ["speed"]
+      filter_candidates(["speed", "erase", "spree"], "erase", "YRRYY") ==
+        ["speed"]
     )
 
     report(
-      "selects the first candidate",
+      "selects first candidate",
       select_guess(["apple", "apply", "ample"]) == "apple"
     )
 

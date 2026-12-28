@@ -1,0 +1,741 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo-icon {
+    background: #55d6a7;
+    color: #101827;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.logo-dot {
+    color: #55d6a7;
+}
+
+nav a:hover {
+    color: #55d6a7;
+    transition: 0.3s;
+}
+
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #b8c2d1;
+    font-size: 18px;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.mode-card {
+    background: #1d2a3d;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #34445c;
+}
+
+.mode-card h2 {
+    margin-bottom: 15px;
+    color: #55d6a7;
+}
+
+.mode-card p {
+    color: #b8c2d1;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.mode-card button {
+    background: #55d6a7;
+    color: #101827;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mode-card button:hover {
+    background: #38bd8d;
+}
+
+@media (max-width: 700px) {
+    .modes {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* =========================
+   USER MODE GAME DESIGN
+========================= */
+
+.game-area {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.game-area h1 {
+    font-size: 38px;
+    color: #55d6a7;
+    margin-bottom: 12px;
+}
+
+.game-area p {
+    color: #b8c2d1;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* Wordle Board */
+
+.board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 25px auto 30px;
+}
+
+.row-tiles {
+    display: flex;
+    gap: 8px;
+}
+
+.tile {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #46546a;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: #1d2a3d;
+}
+
+/* Feedback Colors */
+
+.tile.green,
+.key.green {
+    background: #3baf7a;
+    border-color: #3baf7a;
+    color: white;
+}
+
+.tile.yellow,
+.key.yellow {
+    background: #c6a43b;
+    border-color: #c6a43b;
+    color: white;
+}
+
+.tile.grey,
+.key.grey {
+    background: #718096;
+    border-color: #718096;
+    color: #ffffff;
+}
+
+/* On-screen Keyboard */
+
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.key {
+    min-width: 43px;
+    height: 55px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    background: #46546a;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.key:hover {
+    background: #60718b;
+}
+
+.special-key {
+    min-width: 70px;
+    background: #55d6a7;
+    color: #101827;
+    font-size: 13px;
+}
+
+/* Restart Button */
+
+.game-button {
+    background: #55d6a7;
+    color: #101827;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+
+.game-button:hover {
+    background: #38bd8d;
+}
+
+/* Game Message */
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #55d6a7;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .game-area h1 {
+        font-size: 30px;
+    }
+
+    .tile {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .key {
+        min-width: 27px;
+        height: 45px;
+        padding: 0 5px;
+        font-size: 12px;
+    }
+
+    .special-key {
+        min-width: 48px;
+        font-size: 10px;
+    }
+
+    .keyboard-row {
+        gap: 4px;
+    }
+}
+
+/* =========================
+   PROFESSIONAL UI IMPROVEMENTS
+========================= */
+
+/* Center mode cards and remove empty third column */
+.modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+    margin: 0 auto;
+    gap: 28px;
+}
+
+/* Professional cards */
+.mode-card {
+    padding: 35px 28px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1d2a3d, #24344b);
+    border: 1px solid #34445c;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    border-color: #55d6a7;
+}
+
+/* Professional buttons */
+button {
+    background: #55d6a7;
+    color: #101827;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: #38bd8d;
+    transform: translateY(-2px);
+}
+
+/* Statistics input */
+input[type="text"] {
+    background: #1d2a3d;
+    color: white;
+    border: 1px solid #46546a;
+    outline: none;
+    font-size: 16px;
+}
+
+input[type="text"]:focus {
+    border-color: #55d6a7;
+    box-shadow: 0 0 0 3px rgba(85, 214, 167, 0.15);
+}
+
+/* Statistics numbers */
+.mode-card h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: white;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+    .modes {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .mode-card {
+        padding: 28px 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+}
+
+/* HOME PAGE PROFESSIONAL DESIGN */
+
+.home-hero {
+    padding: 35px 10px 45px;
+    margin-bottom: 25px;
+}
+
+.hero-tag {
+    color: #55d6a7 !important;
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.home-hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.home-hero h1 span {
+    color: #55d6a7;
+}
+
+.home-hero > p:last-child {
+    max-width: 600px;
+    margin: 15px auto;
+    line-height: 1.7;
+}
+
+.game-selection {
+    margin: 20px auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #b8c2d1;
+}
+
+.game-selection .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+    margin: auto;
+    gap: 28px;
+}
+
+.game-selection .mode-card {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.mode-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.game-selection .mode-card p {
+    max-width: 300px;
+    margin: 0 auto 25px;
+}
+
+.game-selection .mode-card button {
+    margin-top: auto;
+}
+
+.home-footer {
+    text-align: center;
+    margin-top: 65px;
+    padding: 20px;
+    border-top: 1px solid #34445c;
+    color: #8795a9;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .home-hero h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .game-selection .modes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   STATISTICS PAGE DESIGN
+========================= */
+
+.stats-hero {
+    padding: 25px 10px;
+    margin-bottom: 35px;
+}
+
+.stats-hero h1 span {
+    color: #55d6a7;
+}
+
+.stats-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.stats-search input {
+    width: 280px;
+    max-width: 100%;
+    padding: 15px 18px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.stats-search button {
+    padding: 15px 28px;
+}
+
+.stats-hero #message {
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    grid-column: span 2;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.stat-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.stat-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 19px;
+}
+
+.stat-card h1 {
+    font-size: 38px;
+    color: white;
+    margin: 12px 0;
+}
+
+.stats-footer {
+    text-align: center;
+    margin: 55px auto 20px;
+    padding: 35px 20px;
+    background: #1d2a3d;
+    border: 1px solid #34445c;
+    border-radius: 16px;
+}
+
+.stats-footer h2 {
+    color: #55d6a7;
+    margin-bottom: 12px;
+}
+
+.stats-footer p {
+    color: #b8c2d1;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card,
+    .stat-card:nth-child(4),
+    .stat-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stats-search {
+        flex-direction: column;
+    }
+
+    .stats-search input,
+    .stats-search button {
+        width: 100%;
+    }
+}
+
+/* =========================
+   HOW TO PLAY PAGE DESIGN
+========================= */
+
+.how-hero {
+    padding: 25px 10px 35px;
+}
+
+.how-hero h1 span {
+    color: #55d6a7;
+}
+
+.how-section {
+    margin: 45px auto;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.rule-card {
+    grid-column: span 2;
+    min-height: 190px;
+    position: relative;
+    text-align: left;
+}
+
+.rule-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.rule-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.rule-number {
+    display: inline-block;
+    color: #55d6a7;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.rule-card h2 {
+    font-size: 20px;
+}
+
+.rule-card p {
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.color-card {
+    min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.color-tile {
+    width: 55px;
+    height: 55px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 18px;
+}
+
+.green-tile {
+    background: #3baf7a;
+}
+
+.yellow-tile {
+    background: #c6a43b;
+}
+
+.grey-tile {
+    background: #718096;
+}
+
+.color-card p {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.how-section .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+    margin: auto;
+}
+
+@media (max-width: 700px) {
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rule-card,
+    .rule-card:nth-child(4),
+    .rule-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .color-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .how-section .modes {
+        grid-template-columns: 1fr;
+    }
+}
+

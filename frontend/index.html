@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiBattle - Word Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            LexiBattle<span class="logo-dot">.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="statistics.html">Statistics</a>
+        </nav>
+    </header>
+
+    <section class="hero home-hero">
+        <p class="hero-tag">THE ULTIMATE WORD CHALLENGE</p>
+
+        <h1>
+            Welcome to <span>LexiBattle</span>
+        </h1>
+
+        <p>
+            Guess the word. Challenge your mind.
+            Discover how smart you really are!
+        </p>
+    </section>
+
+    <section class="game-selection">
+
+        <div class="section-heading">
+            <h2>Choose Your Game Mode</h2>
+            <p>Select how you want to play today.</p>
+        </div>
+
+        <div class="modes">
+
+            <div class="mode-card">
+                <div class="mode-icon">🎮</div>
+
+                <h2>User Mode</h2>
+
+                <p>
+                    Take control of the game! Guess the hidden
+                    five-letter word within six attempts.
+                </p>
+
+                <button onclick="window.location.href='game.html'">
+                    Play Now →
+                </button>
+            </div>
+
+            <div class="mode-card">
+                <div class="mode-icon">🤖</div>
+
+                <h2>Computer Mode</h2>
+
+                <p>
+                    Let the Elixir-powered bot take the challenge
+                    and watch it solve the Wordle puzzle.
+                </p>
+
+                <button onclick="window.location.href='computer.html'">
+                    Watch Bot →
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="home-footer">
+        <p>Powered by Elixir | Built for Word Game Lovers</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

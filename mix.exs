@@ -19,7 +19,9 @@ defmodule WordleBot.MixProject do
 
   defp deps do
     [
-      {:jason, "~> 1.4"}
+      {:jason, "~> 1.4"},
+      {:plug, "~> 1.16"},
+      {:bandit, "~> 1.5"}
     ]
   end
 end

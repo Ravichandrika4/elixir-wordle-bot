@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiBattle - Computer Mode</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .computer-area {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .computer-area h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .computer-area p {
+            color: #b8c2d1;
+            margin-bottom: 25px;
+        }
+
+        .bot-card {
+            background: #1d2a3d;
+            border: 1px solid #34445c;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .bot-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .bot-card h2 {
+            color: #55d6a7;
+            margin-bottom: 12px;
+        }
+
+        .start-button {
+            background: #55d6a7;
+            color: #101827;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status {
+            margin-top: 25px;
+            color: #b8c2d1;
+        }
+
+        .board {
+            display: grid;
+            gap: 8px;
+            justify-content: center;
+            margin: 25px auto;
+        }
+
+        .row-tiles {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tile {
+            width: 55px;
+            height: 55px;
+            border: 2px solid #526178;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            LexiBattle<span class="logo-dot">.</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="game.html">User Mode</a>
+        </nav>
+    </header>
+
+    <section class="computer-area">
+
+        <h1>Computer Mode</h1>
+        <p>Watch our Elixir-powered Wordle Bot solve the puzzle!</p>
+
+        <div class="bot-card">
+            <div class="bot-icon">🤖</div>
+            <h2>LexiBattle AI Bot</h2>
+            <p>
+                Our bot uses word filtering and feedback analysis
+                to find the hidden word.
+            </p>
+
+            <button class="start-button" id="startButton">
+    Start Computer Game
+</button>
+
+            <div class="status">
+                Waiting for Elixir backend connection...
+            </div>
+        </div>
+
+        <div id="board" class="board"></div>
+
+    </section>
+
+</div>
+<script>
+const startButton = document.getElementById("startButton");
+
+startButton.addEventListener("click", async () => {
+    startButton.disabled = true;
+    startButton.textContent = "Computer is playing...";
+
+    const status = document.querySelector(".status");
+    status.textContent = "Starting computer game...";
+
+    try {
+        const response = await fetch("/api/computer/new", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not start game");
+        }
+
+        status.textContent = "Computer game started!";
+
+        let token = data.token;
+let attempts = 0;
+
+while (attempts < 6) {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const stepResponse = await fetch("/api/computer/step", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ token: token })
+    });
+
+    const result = await stepResponse.json();
+
+    if (!stepResponse.ok) {
+        throw new Error(result.error || "Computer guess failed");
+    }
+
+    attempts++;
+
+    const board = document.getElementById("board");
+
+const row = document.createElement("div");
+row.className = "row-tiles";
+
+for (let i = 0; i < 5; i++) {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+
+    const letter = result.guess[i].toUpperCase();
+    tile.textContent = letter;
+
+    if (result.feedback[i] === "G") {
+        tile.classList.add("green");
+    } else if (result.feedback[i] === "Y") {
+        tile.classList.add("yellow");
+    } else {
+        tile.classList.add("grey");
+    }
+
+    row.appendChild(tile);
+}
+
+board.appendChild(row);
+
+status.textContent = "Computer Guess " + attempts;
+
+    if (result.status === "won") {
+        status.textContent =
+            "Computer Won! Answer: " + result.guess.toUpperCase();
+        break;
+    }
+
+    if (result.status === "lost") {
+        status.textContent = "Computer Lost! Game over.";
+        break;
+    }
+}
+
+startButton.textContent = "Game Finished";
+    } catch (error) {
+        status.textContent = "Error: " + error.message;
+        startButton.disabled = false;
+        startButton.textContent = "Start Computer Game";
+    }
+});
+</script>
+</body>
+</html>
