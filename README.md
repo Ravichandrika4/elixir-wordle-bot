@@ -176,4 +176,4 @@ mix test
 
 ---
 
-*Developed as an Elixir-based web application to explore backend development, game logic, API integration, and frontend technologies.*
+*Developed as an Elixir-based web application to explore backend development, game logic, and frontend technologies.*
