@@ -1,206 +1,179 @@
-# Wordle Bot – Automated Word Puzzle Solver
+# LexiBattle – Word Puzzle Game
 
-An automated Wordle solver built using **Elixir**. The bot communicates with a Wordle REST API, analyzes feedback, filters possible words, automatically plays games, and generates performance statistics.
+**LexiBattle** is a web-based, Wordle-inspired word puzzle application developed using **Elixir** and modern web technologies. It provides an interactive environment where users can challenge themselves with word guessing games or watch the computer solve puzzles automatically.
+
+The application combines Elixir-based game logic with a responsive frontend to deliver an engaging gaming experience.
 
 ## Features
 
-- **Automated Gameplay:** Registers the bot, creates games, and submits guesses automatically.
-- **Word Filtering:** Narrows down possible answers using Wordle feedback.
-- **Feedback Analysis:** Uses Green (G), Yellow (Y), and Red (R) feedback.
-- **REST API Integration:** Communicates with the Wordle API.
-- **Performance Statistics:** Reports wins, losses, win rate, average guesses, and errors.
-- **Automated Testing:** Includes a test suite for verifying core functionality.
+- **User Mode:** Play the word puzzle by entering your own five-letter guesses.
+- **Computer Mode:** Watch the computer automatically solve a randomly generated word.
+- **Word Validation:** Accepts only valid five-letter words available in the application's word list.
+- **Instant Feedback:** Provides Green, Yellow, and Red feedback to indicate correct letters and positions.
+- **Game Completion Screen:** Displays the result, correct answer, and number of attempts after each game.
+- **Statistics:** Tracks player games, wins, losses, win percentage, and average guesses.
+- **Leaderboard:** Displays player rankings based on game performance.
+- **Persistent Data:** Stores player statistics in a JSON file so that data remains available after server restarts.
 
 ## Technology Stack
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| Elixir | Main programming language |
-| Erlang/OTP | Runtime environment |
-| Jason | JSON encoding and decoding |
-| REST API | Game communication |
-| ExUnit | Automated testing |
-| Git & GitLab | Version control and collaboration |
+| Backend | Elixir, Erlang/OTP |
+| Web Server | Plug, Bandit |
+| Data Handling | Jason, JSON |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | ExUnit |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
 ```text
-wise_5_batch2/
-### Module Overview
-
-| Module | Responsibility |
-|---|---|
-| `WordleBot` | Main entry point and statistics |
-| `Words` | Loads and validates the word list |
-| `Solver` | Generates feedback and filters candidates |
-| `Guess` | Handles API registration and guesses |
-| `Game` | Manages automated gameplay |
-| `Stats` | Calculates performance statistics |
-
-## How It Works
-
-1. Registers the bot with the Wordle API.
-2. Creates a new game.
-3. Selects a candidate word.
-4. Submits the guess to the API.
-5. Analyzes the returned feedback.
-6. Filters out invalid candidate words.
-7. Repeats until the game ends.
-8. Displays performance statistics.
-
-## Requirements
-
-- Elixir 1.12 or later
-- Erlang/OTP
-- Internet connection
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone <git@repo.we4shakthi.in:bvrit/wise-lab-2/wise_5_batch2.git>
-cd wise_5_batch2
+lexibattle/
+│
+├── data/
+│   ├── words.txt
+│   └── statistics.json
+│
+├── frontend/
+│   ├── index.html
+│   ├── game.html
+│   ├── computer.html
+│   ├── how-to-play.html
+│   ├── statistics.html
+│   └── style.css
+│
+├── lib/
+│   └── wordle_bot/
+│       ├── game.ex
+│       ├── guess.ex
+│       ├── solver.ex
+│       ├── words.ex
+│       ├── stats.ex
+│       ├── web_game.ex
+│       └── router.ex
+│
+├── test/
+│   └── wordle_bot_test.exs
+│
+├── server.exs
+├── mix.exs
+├── mix.lock
+└── README.md
 ```
 
-## Running the Project on Windows
+## Getting Started
 
-### 1. Install Dependencies
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Elixir
+- Erlang/OTP
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Ravichandrika4/elixir-wordle-bot.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd elixir-wordle-bot
+```
+
+### 3. Install Dependencies
+
+**Windows PowerShell:**
 
 ```powershell
 mix.bat deps.get
 ```
 
-### 2. Run a Single Game
+**Linux / macOS:**
 
-Create a demo file:
-
-```powershell
-@'
-WordleBot.run("Demo Bot", 1)
-'@ | Set-Content demo.exs
+```bash
+mix deps.get
 ```
 
-Execute the bot:
+### 4. Start the Application
+
+**Windows PowerShell:**
 
 ```powershell
-mix.bat run demo.exs
+mix.bat run --no-halt server.exs
 ```
 
-### 3. Run Multiple Games (100 Games)
+**Linux / macOS:**
 
-```powershell
-@'
-WordleBot.run("Demo Bot", 100)
-'@ | Set-Content demo.exs
+```bash
+mix run --no-halt server.exs
 ```
 
-```powershell
-mix.bat run demo.exs
+### 5. Open in Browser
+
+Visit:
+
+```text
+http://127.0.0.1:4000/
 ```
 
-### 4. Run Tests
+The application will be available locally while the server is running.
+
+## How to Play
+
+1. Open the application in your browser.
+2. Select User Mode or Computer Mode.
+3. In User Mode, enter a valid five-letter word.
+4. Review the color feedback after each guess.
+5. Find the correct word within six attempts.
+6. View your game result and statistics.
+
+### Feedback System
+
+| Color | Meaning |
+|---|---|
+| Green | Correct letter in the correct position |
+| Yellow | Correct letter in the wrong position |
+| Red | Letter is not present in the target word |
+
+## Running Tests
+
+To execute the project's automated tests:
+
+**Windows PowerShell:**
 
 ```powershell
 mix.bat test
 ```
 
-### Note for Windows Users
-
-If PowerShell blocks `mix.ps1` due to execution policies, use `mix.bat` instead. This allows Elixir Mix commands to run without changing PowerShell security settings.
-
-## Run the Demo
-
-Run one automated Wordle game:
-
-```bash
-mix run demo.exs
-```
-
-The `demo.exs` script contains:
-
-```elixir
-WordleBot.run("Demo Bot", 1)
-```
-
-The bot registers and plays one game using the Wordle API.
-
-### Example Output
-
-```text
-Wordle Bot Statistics
----------------------
-Total games: 1
-Wins: 1
-Losses: 0
-Win rate: 100.0%
-Average guesses: 6.0
-Errors: 0
-Error details: []
-```
-
-*This is an example from one successful execution. Actual results may vary.*
-
-## Performance Evaluation
-
-Recorded results from a 100-game execution:
-
-| Metric | Result |
-|---|---:|
-| Total Games | 100 |
-| Wins | 86 |
-| Losses | 14 |
-| Win Rate | 86.0% |
-| Average Guesses | 4.76 |
-| Errors | 0 |
-
-## Run Tests
+**Linux / macOS:**
 
 ```bash
 mix test
 ```
 
-Latest verified result:
+## Key Implementation Details
 
-```text
-17 tests, 0 failures
-```
+- Elixir modules manage game creation, word validation, guessing, and game state.
+- The solver narrows down possible answers using feedback from previous guesses.
+- The Plug router handles HTTP requests and connects the frontend with backend functionality.
+- JSON-based storage maintains player statistics between server sessions.
+- ExUnit tests verify important application functionality.
 
-## Wordle API
+## Future Enhancements
 
-The project uses:
+- Deploy the application for public access.
+- Improve the computer solver's efficiency.
+- Add additional game modes and difficulty levels.
+- Enhance the user interface with animations and visual improvements.
 
-https://wordle-api.we4shakthi.in
+## Repository
 
-An active internet connection is required for gameplay.
-
-## Future Improvements
-
-- Improve candidate selection strategies.
-- Reduce average guesses.
-- Add more solver test cases.
-- Build a visual statistics dashboard.
-
-## Project Status
-
-Core implementation, API integration, automated gameplay, and statistics reporting are completed.
+**GitHub:** https://github.com/Ravichandrika4/elixir-wordle-bot
 
 ---
 
-**Built with Elixir | Automated Wordle Solver**
-├── data/
-│   └── words.txt
-├── lib/
-│   ├── wordle_bot.ex
-│   └── wordle_bot/
-│       ├── words.ex
-│       ├── solver.ex
-│       ├── guess.ex
-│       ├── game.ex
-│       └── stats.ex
-├── test/
-│   └── wordle_bot_test.exs
-├── demo.exs
-├── mix.exs
-├── mix.lock
-└── README.md
+*Developed as an Elixir-based web application to explore backend development, game logic, API integration, and frontend technologies.*
