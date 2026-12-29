@@ -1,52 +1,35 @@
-# 🎮 LexiBattle – Word Puzzle Game
+# LexiBattle – Word Puzzle Game
 
-**LexiBattle** is a web-based Wordle-inspired word guessing game built using **Elixir, HTML, CSS, and JavaScript**.
+**LexiBattle** is a web-based, Wordle-inspired word puzzle application developed using **Elixir** and modern web technologies. It provides an interactive environment where users can challenge themselves with word guessing games or watch the computer solve puzzles automatically.
 
-Challenge yourself to find the hidden five-letter word in six attempts. Play against the game, watch the computer solve puzzles, track your performance, and compete on the leaderboard!
+The application combines Elixir-based game logic with a responsive frontend to deliver an engaging gaming experience.
 
-## ✨ Features
+## Features
 
-### 🎯 User Mode
-- Guess a hidden five-letter word in six attempts.
-- Get instant Green, Yellow, and Grey feedback.
-- Use the on-screen or physical keyboard.
-- Invalid words are rejected without consuming an attempt.
-- View a winning or losing completion screen.
-- Start a new game using Play Again.
+- **User Mode:** Play the word puzzle by entering your own five-letter guesses.
+- **Computer Mode:** Watch the computer automatically solve a randomly generated word.
+- **Word Validation:** Accepts only valid five-letter words available in the application's word list.
+- **Instant Feedback:** Provides Green, Yellow, and Red feedback to indicate correct letters and positions.
+- **Game Completion Screen:** Displays the result, correct answer, and number of attempts after each game.
+- **Statistics:** Tracks player games, wins, losses, win percentage, and average guesses.
+- **Leaderboard:** Displays player rankings based on game performance.
+- **Persistent Data:** Stores player statistics in a JSON file so that data remains available after server restarts.
 
-### 🤖 Computer Mode
-- Let the computer solve Wordle puzzles automatically.
-- Uses word filtering and feedback analysis to narrow down possible answers.
+## Technology Stack
 
-### 📊 Statistics
-- Track games played, wins, and losses.
-- View win percentage and average guesses.
-- Player statistics are saved locally.
-
-### 🏆 Leaderboard
-- Displays player rankings based on win percentage.
-- Uses total wins as a tie-breaker.
-- Compare your performance with other players.
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| Elixir | Backend programming |
-| Erlang/OTP | Runtime environment |
-| Plug | HTTP routing |
-| Bandit | Web server |
-| Jason | JSON encoding and decoding |
-| HTML | Web page structure |
-| CSS | Styling and layout |
-| JavaScript | Game interactions |
-| ExUnit | Automated testing |
-| Git & GitHub | Version control |
+| Backend | Elixir, Erlang/OTP |
+| Web Server | Plug, Bandit |
+| Data Handling | Jason, JSON |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | ExUnit |
+| Version Control | Git, GitHub |
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-elixir-wordle-bot/
+lexibattle/
 │
 ├── data/
 │   ├── words.txt
@@ -56,24 +39,22 @@ elixir-wordle-bot/
 │   ├── index.html
 │   ├── game.html
 │   ├── computer.html
-│   ├── statistics.html
 │   ├── how-to-play.html
+│   ├── statistics.html
 │   └── style.css
 │
 ├── lib/
-│   ├── wordle_bot.ex
 │   └── wordle_bot/
-│       ├── words.ex
-│       ├── solver.ex
-│       ├── guess.ex
 │       ├── game.ex
+│       ├── guess.ex
+│       ├── solver.ex
+│       ├── words.ex
 │       ├── stats.ex
-│       ├── router.ex
-│       └── web_game.ex
+│       ├── web_game.ex
+│       └── router.ex
 │
 ├── test/
-│   ├── wordle_bot_test.exs
-│   └── wordle_bot_stats_test.exs
+│   └── wordle_bot_test.exs
 │
 ├── server.exs
 ├── mix.exs
@@ -81,37 +62,57 @@ elixir-wordle-bot/
 └── README.md
 ```
 
-## ⚙️ Requirements
+## Getting Started
 
-- Elixir 1.12 or later
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Elixir
 - Erlang/OTP
 - Git
-- A modern web browser
 
-## 🚀 Installation and Setup
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Ravichandrika4/elixir-wordle-bot.git
+```
+
+### 2. Navigate to the Project
+
+```bash
 cd elixir-wordle-bot
 ```
 
-### 2. Install dependencies
+### 3. Install Dependencies
 
-On Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 mix.bat deps.get
 ```
 
-### 3. Start the server
+**Linux / macOS:**
+
+```bash
+mix deps.get
+```
+
+### 4. Start the Application
+
+**Windows PowerShell:**
 
 ```powershell
 mix.bat run --no-halt server.exs
 ```
 
-### 4. Open the game
+**Linux / macOS:**
+
+```bash
+mix run --no-halt server.exs
+```
+
+### 5. Open in Browser
 
 Visit:
 
@@ -119,41 +120,60 @@ Visit:
 http://127.0.0.1:4000/
 ```
 
-The LexiBattle home page will open. Choose User Mode, Computer Mode, or Statistics to explore the application.
+The application will be available locally while the server is running.
 
-**Note for Windows users:** If PowerShell blocks `mix.ps1` due to execution policies, use `mix.bat` instead.
+## How to Play
 
-## 🧪 Run Tests
+1. Open the application in your browser.
+2. Select User Mode or Computer Mode.
+3. In User Mode, enter a valid five-letter word.
+4. Review the color feedback after each guess.
+5. Find the correct word within six attempts.
+6. View your game result and statistics.
+
+### Feedback System
+
+| Color | Meaning |
+|---|---|
+| Green | Correct letter in the correct position |
+| Yellow | Correct letter in the wrong position |
+| Red | Letter is not present in the target word |
+
+## Running Tests
+
+To execute the project's automated tests:
+
+**Windows PowerShell:**
 
 ```powershell
 mix.bat test
 ```
 
-## 🧠 How the Game Works
+**Linux / macOS:**
 
-1. A player starts a new game.
-2. The backend selects a valid five-letter target word.
-3. The player submits a guess.
-4. The backend validates the word and generates feedback.
-5. The frontend displays colored tiles.
-6. The game continues until the player wins or uses all six attempts.
-7. Player statistics and leaderboard data are updated.
+```bash
+mix test
+```
 
-## 🔮 Future Improvements
+## Key Implementation Details
 
-- Deploy the game online for public access.
-- Add more interactive animations.
-- Improve computer solver strategies.
-- Add additional player performance insights.
+- Elixir modules manage game creation, word validation, guessing, and game state.
+- The solver narrows down possible answers using feedback from previous guesses.
+- The Plug router handles HTTP requests and connects the frontend with backend functionality.
+- JSON-based storage maintains player statistics between server sessions.
+- ExUnit tests verify important application functionality.
 
-## 👩‍💻 Project Information
+## Future Enhancements
 
-**Project Name:** LexiBattle  
-**Language:** Elixir, JavaScript, HTML, CSS  
-**Repository:** [GitHub – elixir-wordle-bot](https://github.com/Ravichandrika4/elixir-wordle-bot)
+- Deploy the application for public access.
+- Improve the computer solver's efficiency.
+- Add additional game modes and difficulty levels.
+- Enhance the user interface with animations and visual improvements.
+
+## Repository
+
+**GitHub:** https://github.com/Ravichandrika4/elixir-wordle-bot
 
 ---
 
-**Built with ❤️ using Elixir**
-
-*Think smart. Guess wisely. Win the battle!* 🎯
+*Developed as an Elixir-based web application to explore backend development, game logic, API integration, and frontend technologies.*
