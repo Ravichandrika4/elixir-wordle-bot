@@ -173,6 +173,12 @@ mix test
 ## Repository
 
 **GitHub:** https://github.com/Ravichandrika4/elixir-wordle-bot
+## Live Demo
+
+Try LexiBattle here:
+https://elixir-wordle-bot.onrender.com
+
+Deployed using Render.
 
 ---
 
